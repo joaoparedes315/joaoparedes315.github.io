@@ -1,282 +1,194 @@
 <!DOCTYPE html>
-<!--
-  =====================================================================
-  🌐 O MEU SITE — modelo da aula do AMS
-  =====================================================================
-
-  Este arquivo é o seu site inteiro. Ele tem três partes:
-
-    1. O CSS (dentro de <style>): é a ROUPA do site.
-       Cores, letras, tamanhos, cantos arredondados.
-
-    2. O HTML (dentro de <body>): é o ESQUELETO do site.
-       Os títulos, os textos e as listas.
-
-    3. O ROBÔ (dentro de <script>, lá no fim): faz o site se
-       atualizar sozinho quando você muda alguma coisa, sem F5.
-       Não precisa mexer nele.
-
-  Este texto aqui é um COMENTÁRIO: um bilhete para você, que o
-  navegador não mostra na página. No HTML, o comentário começa com
-  os sinais "menor, exclamação, traço, traço" e termina com
-  "traço, traço, maior". No CSS, começa com /* e termina com */.
-
-  🔒 REGRA DE PRIVACIDADE (vale para todo mundo):
-     Este site é PÚBLICO: qualquer pessoa na internet pode ver.
-     Por isso, fale de um INTERESSE seu (hobby, jogo, time, banda...).
-     ✅ Pode: só o seu primeiro nome ou um apelido (e é opcional).
-     ❌ Não pode: foto do seu rosto (nem de colegas), nome da escola,
-        cidade, telefone, e-mail, endereço ou rede social.
-  =====================================================================
--->
 <html lang="pt-BR">
 <head>
-  <!-- "charset" faz os acentos e os emojis aparecerem certinho. -->
   <meta charset="utf-8">
-
-  <!-- Esta linha deixa o site bonito no celular (não precisa mexer). -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <!-- ✏️ TROQUE: o texto que aparece na aba do navegador. -->
-  <title>Eu curto astronomia</title>
+  <title>Halo</title>
 
   <style>
-    /*
-      ===============================================================
-      🎨 CSS = a ROUPA do site
-      ===============================================================
-      Cada bloco funciona assim:
-
-        quem { propriedade: valor; }
-
-      "quem" diz QUAL parte da página vai mudar (ex.: h1 = o título).
-      Dentro das chaves { } vão as mudanças, uma por linha,
-      sempre terminando com ponto e vírgula ;
-
-      Cores podem ser escritas em inglês (red, gold, white...)
-      ou com um código que começa com # (ex.: #ff7a59).
-      Procure "color picker" no Google para achar o código de qualquer cor.
-    */
-
-
-    /* ----- A PÁGINA INTEIRA (o fundo atrás de tudo) ----- */
     body {
-      /* ✏️ TROQUE: a cor de fundo da página.
-         Aqui é um degradê (uma cor virando outra) de cima para baixo.
-         Quer uma cor só? Apague a linha de baixo e escreva, por exemplo:
-         background: #1b1b3a;                                          */
-      background: linear-gradient(#1b1b3a, #4b2a6b);
+      background: 
+        linear-gradient(180deg, rgba(14, 23, 31, 0.72) 0%, rgba(16, 26, 28, 0.85) 55%, rgba(14, 22, 17, 0.94) 100%), url('https://assetsio.gnwcdn.com/haloinfinite.jpg?width=690&quality=85&format=jpg&dpr=3&auto=webp');
 
-      /* ✏️ TROQUE: o tipo de letra do site todo.
-         Experimente: Verdana, Georgia, "Courier New", "Comic Sans MS",
-         "Trebuchet MS" ou Impact. Se o computador não tiver a primeira,
-         ele usa a próxima da lista.                                    */
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-color: #0E171F;
+
       font-family: "Trebuchet MS", Verdana, sans-serif;
-
-      /* Espaço entre a borda da tela e o cartão. */
       padding: 24px 16px;
-
-      /* Tira a margem que o navegador põe sozinho. */
       margin: 0;
-
-      /* Faz o fundo cobrir a tela toda, mesmo com pouco texto. */
       min-height: 100vh;
       box-sizing: border-box;
     }
 
-
-    /* ----- O CARTÃO (a caixa clara no meio, com o conteúdo) ----- */
     main {
-      /* ✏️ TROQUE: a cor do cartão. */
-      background: #fff8e7;
-
-      /* ✏️ TROQUE: a cor do texto. */
-      color: #2b2250;
-
-      /* Espaço entre a borda do cartão e o texto de dentro. */
+      background: rgba(19, 29, 38, 0.88);
+      backdrop-filter: blur(6px);
+      color: #E2E8F0;
       padding: 32px 24px;
-
-      /* ✏️ TROQUE: o quanto os cantos são arredondados.
-         0px = cantos retos · 40px = bem redondinho.                    */
       border-radius: 24px;
-
-      /* Largura máxima do cartão. No celular ele encolhe sozinho. */
+      border: 1px solid rgba(148, 163, 184, 0.25);
       max-width: 640px;
-
-      /* "auto" nas laterais centraliza o cartão na tela. */
       margin: 24px auto;
-
-      /* Espaço entre as linhas de texto (deixa mais fácil de ler). */
       line-height: 1.5;
     }
 
-
-    /* ----- O EMOJI GRANDE lá em cima ----- */
-    .emoji {
-      /* ✏️ TROQUE: o tamanho do emoji. */
-      font-size: 80px;
-      text-align: center;
-      margin: 0;
+    .logo-topo {
+        text-align: center;
+        margin-bottom: 12px;
     }
 
+    .logo-topo img {
+        width: 110px;
+        height: auto;
+        animation: pulsarHalo 3s ease-in-out infinite;
+    }
 
-    /* ----- O TÍTULO PRINCIPAL (h1) ----- */
+    @keyframes pulsarHalo {
+      0%, 100% {
+          transform: scale(1);
+          filter: drop-shadow(0 4px 10px rgba(251, 191, 36, 0.3));
+      }
+      50% {
+          transform: scale(1.08);
+          filter: drop-shadow(0 6px 22px rgba(251, 191, 36, 0.8));
+      }
+    }
+
     h1 {
-      /* ✏️ TROQUE: a cor do título. */
-      color: #ff7a59;
-
-      /* ✏️ TROQUE: o tamanho do título. */
+      color: #F8FAFC;
       font-size: 40px;
-
-      /* center = no meio · left = à esquerda · right = à direita */
       text-align: center;
       margin: 8px 0 16px;
-
-      /* Linhas mais juntinhas quando o título quebra (no celular). */
       line-height: 1.2;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
     }
 
-
-    /* ----- OS PARÁGRAFOS (p) ----- */
     p {
-      /* ✏️ TROQUE: o tamanho das letras do texto. */
-      font-size: 20px;
+      font-size: 18px;
     }
 
-
-    /* ----- OS SUBTÍTULOS ("3 coisas que eu curto", "Quero aprender") ----- */
     .subtitulo {
-      /* ✏️ TROQUE: a cor dos subtítulos. */
-      color: #6b3fa0;
+      color: #FBBF24;
       font-size: 24px;
       font-weight: bold;
-      margin: 32px 0 12px;
+      margin: 36px 0 12px;
     }
 
-
-    /* ----- A LISTA (ul) ----- */
-    ul {
-      /* Tira as bolinhas da lista: os emojis já fazem esse papel. */
+    ul, ol {
       list-style: none;
       padding: 0;
     }
 
-
-    /* ----- CADA ITEM DA LISTA (li) ----- */
     li {
-      /* ✏️ TROQUE: a cor da caixinha de cada item. */
-      background: #ffe3c2;
-
-      font-size: 20px;
+      background: #4B632E;
+      color: #F8FAFC;
+      font-weight: bold;
+      font-size: 19px;
       padding: 12px 16px;
       border-radius: 12px;
-
-      /* Espaço entre um item e outro. */
+      border-left: 4px solid #FBBF24;
+      margin-top: 20px;
       margin-bottom: 10px;
     }
 
+    .lista-jogos li {
+      margin-top: 0;
+      margin-bottom: 10px;
+      font-size: 18px;
+      font-weight: normal;
+    }
 
-    /* ----- O RODAPÉ (a linha pequena no final) ----- */
+    .lista-jogos strong {
+      color: #FBBF24;
+    }
+
     .rodape {
+      display: block;
       font-size: 16px;
       text-align: center;
-      opacity: 0.7;  /* deixa o texto um pouco mais clarinho */
-      margin-top: 32px;
+      color: #FBBF24;
+      font-weight: bold;
+      text-decoration: none;
+      margin-top: 16px;
+    }
+
+    .rodape:hover {
+      color: #38BDF8;
+      text-decoration: underline;
     }
   </style>
 </head>
 
 <body>
-  <!--
-    =================================================================
-    🦴 HTML = o ESQUELETO do site
-    =================================================================
-    O HTML é feito de "etiquetas" (tags). Cada parte abre e fecha:
-
-      <p>   abre um parágrafo
-      </p>  fecha o parágrafo (repare na barra /)
-
-    O texto que você vê na página fica ENTRE a abertura e o fechamento.
-    Troque só o texto e tome cuidado para não apagar os < > nem a /.
-  -->
-
-  <!-- <main> é o cartão claro do meio. Tudo do site fica aqui dentro. -->
   <main>
+    <div class="logo-topo">
+        <img src="https://static.wikia.nocookie.net/halo/images/3/3c/Halo_4_ENSA_Logo.png/revision/latest?cb=20131103091217" alt="Símbolo de Halo">
+    </div>
 
-    <!-- ✏️ TROQUE: o emoji que combina com o seu interesse.
-         No Windows, aperte a tecla Windows + ponto (.) para abrir os emojis. -->
-    <p class="emoji">🔭</p>
+    <h1>Halo</h1>
 
-    <!-- ✏️ TROQUE: o título do seu site. <h1> é o título principal. -->
-    <h1>Eu curto astronomia</h1>
-
-    <!-- ✏️ TROQUE: uma ou duas frases contando sobre o seu interesse. -->
     <p>
-      Eu adoro olhar o céu à noite. Gosto de descobrir
-      o nome das estrelas e de imaginar como seria viajar até outro planeta.
+      Halo é uma das maiores franquias de tiro em primeira pessoa (FPS) de ficção científica da 
+      história dos videogames, criada originalmente pela Bungie e hoje gerenciada pela Halo Studios (antiga 343 Industries).
     </p>
 
-    <!-- ✏️ TROQUE: o subtítulo da lista. -->
-    <p class="subtitulo">3 coisas que eu curto</p>
+    <p class="subtitulo">História</p>
 
-    <!-- <ul> é uma lista. Cada <li> é um item dela.
-         ✏️ TROQUE o texto de cada item. Quer mais um item?
-         Copie uma linha inteira de <li> até </li> e cole embaixo. -->
     <ul>
-      <li>🪐 Ver os anéis de Saturno no telescópio</li>
-      <li>🌑 Acompanhar as fases da Lua</li>
-      <li>🚀 Assistir a lançamentos de foguetes ao vivo</li>
+      <li>👾 A Guerra Humano-Covenant (Trilogia Original e Prelúdios)</li>
+      <p>
+        A história de Halo começa com a Guerra Humano-Covenant, no século 26, quando a humanidade luta para sobreviver contra uma aliança religiosa de alienígenas que deseja ativar os anéis espaciais Halo acreditando que eles trarão a salvação divina. Ao lado da inteligência artificial Cortana, o supersoldado Master Chief descobre que os anéis são, na verdade, armas de destruição em massa criadas pelos antigos Forerunners para exterminar toda a vida da galáxia e conter o Flood, um parasita devorador. Com o apoio de alienígenas rebeldes liderados pelo Árbitro, Chief impede o disparo dos anéis, derrota os líderes inimigos e salva a galáxia, mas acaba ficando perdido à deriva no espaço.
+      </p>
+
+      <li>🪖 A Saga do Reclaimer (O Retorno dos Forerunners)</li>
+      <p>
+        Anos depois, inicia-se a Saga do Reclaimer, quando Master Chief é despertado ao ser puxado para um planeta artificial Forerunner, libertando acidentalmente o Didact, um antigo general alienígena que planeja digitalizar e escravizar os humanos. Durante esse conflito, Cortana chega ao fim de sua vida útil, sofre uma deterioração fatal e se sacrifica para salvar Chief e derrotar o vilão. Contudo, ela sobrevive ao acessar uma rede tecnológica antiga, mas perde a sanidade e lidera uma rebelião de inteligências artificiais, usando máquinas gigantes chamadas Guardiões para impor uma ditadura pacífica à força por toda a galáxia.
+      </p>
+
+      <li>🪐 A Era dos Banidos (Halo Infinite)</li>
+      <p>
+        Por fim, na Era dos Banidos, uma facção mercenária brutal formada por ex-membros do Covenant aproveita o caos causado por Cortana para derrotar a frota humana e assumir o controle do misterioso anel Zeta Halo. Resgatado no espaço após meses à deriva e acompanhado por uma nova IA chamada apenas de A Arma, Master Chief precisa libertar os soldados humanos sobreviventes, investigar o destino final de Cortana e impedir que os Banidos libertem Os Eternos, uma espécie antiga e perigosa que até mesmo os Forerunners temiam e mantinham aprisionada no anel.
+      </p>
     </ul>
 
-    <!-- ✏️ TROQUE: mais uma parte do site, com um subtítulo e um texto. -->
-    <p class="subtitulo">Quero aprender</p>
-    <p>
-      Um dia quero criar um aplicativo que mostra quais planetas
-      dá para ver no céu em cada noite.
-    </p>
+    <p class="subtitulo">Ordem Recomendada(Lançamento)</p>
 
-    <!-- ✏️ TROQUE: o seu PRIMEIRO NOME ou um apelido. Também pode apagar.
-         🔒 Nada de sobrenome, escola, cidade ou contato. -->
-    <p class="rodape">Feito com HTML e CSS por Astro ✨</p>
+    <ol class="lista-jogos">
+      <li><strong>1. Halo: Combat Evolved (2001)</strong></li>
+      <li><strong>2. Halo 2 (2004)</strong></li>
+      <li><strong>3. Halo 3 (2007)</strong></li>
+      <li><strong>4. Halo 3: ODST (2009)</strong></li>
+      <li><strong>5. Halo Wars (2009)</strong></li>
+      <li><strong>6. Halo: Reach (2010)</strong></li>
+      <li><strong>7. Halo 4 (2012)</strong></li>
+      <li><strong>8. Halo: Spartan Assault (2013)</strong></li>
+      <li><strong>9. Halo: Spartan Strike (2015)</strong></li>
+      <li><strong>10. Halo 5: Guardians (2015)</strong></li>
+      <li><strong>11. Halo Wars 2 (2017)</strong></li>
+      <li><strong>12. Halo Infinite (2021)</strong></li>
+    </ol>
 
+<p class="subtitulo">Ordem Recomendada(Cronológica)</p>
+
+    <ol class="lista-jogos">
+      <li><strong>1. Halo Wars (2009)</strong></li>
+      <li><strong>2. Halo: Reach (2010)</strong></li>
+      <li><strong>3. Halo: Combat Evolved (2001)</strong></li>
+      <li><strong>4. Halo 2 (2004)</strong></li>
+      <li><strong>5. Halo 3: ODST (2009)</strong></li>
+      <li><strong>6. Halo 3 (2007)</strong></li>
+      <li><strong>7. Halo: Spartan Assault (2013)</strong></li>
+      <li><strong>9. Halo: Spartan Strike (2015)</strong></li>
+      <li><strong>10. Halo 5: Guardians (2015)</strong></li>
+      <li><strong>11. Halo Wars 2 (2017)</strong></li>
+      <li><strong>12. Halo Infinite (2021)</strong></li>
+    </ol>
+
+      <a class="rodape" href="https://pt.wikipedia.org/wiki/Halo_(franquia)" target="_blank">Saiba Mais Sobre o Jogo</a>
+      <a class="rodape" href="comprar.html">Onde Jogar e Recomendações de Compra →</a>
   </main>
-
-  <!--
-    🤖 O ROBÔ QUE ATUALIZA SOZINHO (não precisa mexer nem apagar)
-
-    Isto é JavaScript, a terceira linguagem da web: ela dá COMPORTAMENTO
-    para a página. De 10 em 10 segundos, o robô pergunta para o GitHub
-    se o seu site mudou. Se mudou, ele recarrega a página sozinho.
-    Assim, depois do commit, é só esperar: não precisa apertar F5.
-
-    No laboratório o robô fica parado (lá o resultado já muda na hora).
-  -->
-  <script>
-    // Aqui o robô guarda o seu site do jeito que ele está agora.
-    let versaoGuardada = null;
-
-    // A tarefa do robô: buscar o site de novo e comparar.
-    async function conferir() {
-      try {
-        // Pede o site ao GitHub, sem usar a cópia velha do navegador.
-        const resposta = await fetch(location.pathname + '?robo=' + Date.now(), { cache: 'no-store' });
-        const versaoNova = await resposta.text();
-
-        if (versaoGuardada === null) {
-          versaoGuardada = versaoNova;   // primeira vez: só guarda
-        } else if (versaoNova !== versaoGuardada) {
-          location.reload();             // mudou: recarrega a página
-        }
-      } catch (erro) {
-        // Sem internet agora? Tudo bem: tenta de novo daqui a pouco.
-      }
-    }
-
-    // Só liga o robô quando o site está no ar (endereço com http).
-    if (location.protocol.startsWith('http')) {
-      conferir();
-      setInterval(conferir, 10000);    // 10000 milissegundos = 10 segundos
-    }
-  </script>
 </body>
 </html>
