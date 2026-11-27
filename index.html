@@ -191,5 +191,32 @@
       <a class="rodape" href="https://pt.wikipedia.org/wiki/Halo_(franquia)" target="_blank">Saiba Mais Sobre o Jogo</a>
       <a class="rodape" href="comprar.html">Onde Jogar e Recomendações de Compra →</a>
   </main>
+    <script>
+    // Aqui o robô guarda o seu site do jeito que ele está agora.
+    let versaoGuardada = null;
+
+    // A tarefa do robô: buscar o site de novo e comparar.
+    async function conferir() {
+      try {
+        // Pede o site ao GitHub, sem usar a cópia velha do navegador.
+        const resposta = await fetch(location.pathname + '?robo=' + Date.now(), { cache: 'no-store' });
+        const versaoNova = await resposta.text();
+
+        if (versaoGuardada === null) {
+          versaoGuardada = versaoNova;   // primeira vez: só guarda
+        } else if (versaoNova !== versaoGuardada) {
+          location.reload();             // mudou: recarrega a página
+        }
+      } catch (erro) {
+        // Sem internet agora? Tudo bem: tenta de novo daqui a pouco.
+      }
+    }
+
+    // Só liga o robô quando o site está no ar (endereço com http).
+    if (location.protocol.startsWith('http')) {
+      conferir();
+      setInterval(conferir, 10000);    // 10000 milissegundos = 10 segundos
+    }
+  </script>
 </body>
 </html>
